@@ -3,6 +3,7 @@
     "temperature": "__name__ temperatuur",
     "humidity": "__name__ vochtigheid",
     "slot": "__ams__ slot __slot__: __spool__",
+    "spoolId": "__ams__ slot __slot__: spoelnummer",
     "empty": "leeg",
     "humidityLevels": {
       "1": "droog",

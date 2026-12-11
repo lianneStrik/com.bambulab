@@ -633,6 +633,17 @@
       "insights": true,
       "icon": "/assets/icons/bambu_filament_remaining.svg"
     },
+    "bambu_spool_uuid": {
+      "type": "string",
+      "title": {
+        "en": "Spool ID",
+        "nl": "Spoelnummer"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": null,
+      "icon": "/assets/icons/bambu_filament_remaining.svg"
+    },
     "bambu_print_layers": {
       "type": "string",
       "title": "Print Layers",

@@ -3,6 +3,7 @@
     "temperature": "__name__ temperature",
     "humidity": "__name__ humidity",
     "slot": "__ams__ slot __slot__: __spool__",
+    "spoolId": "__ams__ slot __slot__: spool ID",
     "empty": "empty",
     "humidityLevels": {
       "1": "dry",

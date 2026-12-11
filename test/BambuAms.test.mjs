@@ -23,9 +23,9 @@ const units = [
     humidity_raw: '43',
     temp: '25.2',
     tray: [
-      { id: '0', remain: 17, tray_weight: '1000', tray_type: 'PLA', tray_sub_brands: 'PLA Tough+', tray_color: 'F4D53FFF' },
+      { id: '0', remain: 17, tray_weight: '1000', tray_type: 'PLA', tray_sub_brands: 'PLA Tough+', tray_color: 'F4D53FFF', tray_uuid: '9a1b000102030405060708090a0b0cef' },
       { id: '1', remain: 84, tray_weight: '1000', tray_type: 'PLA', tray_sub_brands: 'PLA Matte', tray_color: 'FFFFFFFF' },
-      { id: '2', remain: -1, tray_weight: '0', tray_type: 'PLA', tray_sub_brands: '', tray_color: '0A2989FF' }, // no RFID tag
+      { id: '2', remain: -1, tray_weight: '0', tray_type: 'PLA', tray_sub_brands: '', tray_color: '0A2989FF', tray_uuid: '00000000000000000000000000000000' }, // no RFID tag
       { id: '3' }, // empty slot
     ],
   },
@@ -44,12 +44,17 @@ test('getCapabilities: every AMS with its temperature and humidity, every slot w
     ['measure_temperature.ams0', 'AMS temperatuur', 25.2],
     ['bambu_ams_humidity.ams0', 'AMS vochtigheid', 'vochtig (43%)'],
     ['bambu_filament_remaining.ams0_slot1', 'AMS slot 1: Geel PLA Tough+', 170],
+    ['bambu_spool_uuid.ams0_slot1', 'AMS slot 1: spoelnummer', '9A1B000102030405060708090A0B0CEF'],
     ['bambu_filament_remaining.ams0_slot2', 'AMS slot 2: Wit PLA Matte', 840],
+    ['bambu_spool_uuid.ams0_slot2', 'AMS slot 2: spoelnummer', null], // no spool number reported
     ['bambu_filament_remaining.ams0_slot3', 'AMS slot 3: Blauw PLA', null], // no RFID tag: amount unknown
+    ['bambu_spool_uuid.ams0_slot3', 'AMS slot 3: spoelnummer', null], // all zeros: not a Bambu spool
     ['bambu_filament_remaining.ams0_slot4', 'AMS slot 4: leeg', null], // empty slot: no old amount left behind
+    ['bambu_spool_uuid.ams0_slot4', 'AMS slot 4: spoelnummer', null],
     ['measure_temperature.ams128', 'AMS HT temperatuur', 23.7],
     ['bambu_ams_humidity.ams128', 'AMS HT vochtigheid', 'erg vochtig'], // no humidity_raw: words only
     ['bambu_filament_remaining.ams128_slot1', 'AMS HT slot 1: Groen PETG HF', 250],
+    ['bambu_spool_uuid.ams128_slot1', 'AMS HT slot 1: spoelnummer', null],
   ]);
 });
 
@@ -67,9 +72,9 @@ test('getCapabilities: nothing without an AMS', () => {
 test('getStaleCapabilities: the AMS capabilities of a unit that is gone, never other capabilities', () => {
   const capabilities = BambuAms.getCapabilities({ units: [units[0]], __: nl });
   assert.deepEqual(BambuAms.getStaleCapabilities({
-    current: ['measure_temperature.nozzle', 'measure_temperature.ams0', 'measure_temperature.ams128', 'bambu_ams_humidity.ams128', 'bambu_filament_remaining.ams128_slot1'],
+    current: ['measure_temperature.nozzle', 'measure_temperature.ams0', 'measure_temperature.ams128', 'bambu_ams_humidity.ams128', 'bambu_filament_remaining.ams128_slot1', 'bambu_spool_uuid.ams128_slot1'],
     capabilities,
-  }), ['measure_temperature.ams128', 'bambu_ams_humidity.ams128', 'bambu_filament_remaining.ams128_slot1']);
+  }), ['measure_temperature.ams128', 'bambu_ams_humidity.ams128', 'bambu_filament_remaining.ams128_slot1', 'bambu_spool_uuid.ams128_slot1']);
 });
 
 test('getUnitName: AMS or AMS HT (id 128 and up), numbered when there are several of a kind', () => {

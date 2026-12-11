@@ -1,0 +1,11 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Spool ID",
+    "nl": "Spoelnummer"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": null,
+  "icon": "/assets/icons/bambu_filament_remaining.svg"
+}
